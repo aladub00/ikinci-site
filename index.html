@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Benim İlk Sayfam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: lightblue; /* açık mavi arka plan */
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 {
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      animation: slideIn 2s ease-in-out;
+    }
+    .box {
+      width: 80%;              
+      max-width: 300px;        
+      margin: 15px auto;       
+      padding: 20px;
+      color: black;            
+      font-weight: bold;
+      border: 2px solid #333;
+      cursor: pointer;
+      border-radius: 8px;      
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+    .evet { background-color: red; animation-delay: 0.5s; }
+    .hayir { background-color: yellow; animation-delay: 1s; }
+    .kararsiz { background-color: white; animation-delay: 1.5s; }
+
+    #imageBox {
+      display: none;
+      margin-top: 20px;
+      border: 2px solid darkblue;
+      padding: 10px;
+      width: 80%;              
+      max-width: 300px;
+      background: white;
+      position: fixed;          
+      bottom: 20px;
+      right: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+    #imageBox img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Mobil uyum */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+        font-size: 16px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      p {
+        font-size: 16px;
+      }
+      .box {
+        width: 100%;          /* kutular tam genişlik */
+        max-width: none;      
+        font-size: 18px;      
+        padding: 25px;        
+        margin: 10px 0;       
+      }
+      #imageBox {
+        width: 90%;           
+        right: auto;          
+        left: auto;           
+        bottom: auto;         
+        top: 20px;            
+        position: relative;   
+        margin: 0 auto;       
+      }
+      #imageBox img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hoşgeldiniz</h1>
+  <p>Yeni bir şey görmek ister misiniz?</p>
+
+  <!-- 3 kutu -->
+  <div class="box evet" onclick="showFlower()">Evet</div>
+  <div class="box hayir" onclick="hideImage()">Hayır</div>
+  <div class="box kararsiz" onclick="showThinker()">Kararsızım</div>
+
+  <!-- Görsel kutusu -->
+  <div id="imageBox">
+    <img id="dynamicImage" src="" alt="Resim">
+  </div>
+
+  <!-- Ses dosyaları -->
+  <audio id="bellSound" src="çan.mp3"></audio>
+  <audio id="birdSound" src="bird.mp3"></audio>
+
+  <script>
+    function showFlower() {
+      var box = document.getElementById("imageBox");
+      var img = document.getElementById("dynamicImage");
+      img.src = "flower.jpg"; 
+      box.style.display = "block";
+
+      // Kuş sesi çal
+      var bird = document.getElementById("birdSound");
+      bird.play();
+    }
+
+    function hideImage() {
+      document.getElementById("imageBox").style.display = "none";
+    }
+
+    function showThinker() {
+      var box = document.getElementById("imageBox");
+      var img = document.getElementById("dynamicImage");
+      img.src = "düşünenadam.jpg"; 
+      box.style.display = "block";
+
+      // Çan sesi çal
+      var audio = document.getElementById("bellSound");
+      audio.play();
+    }
+  </script>
+</body>
+</html>
